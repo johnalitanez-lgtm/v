@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Grade Calculator Pro - Academic Dashboard</title>
+    <link rel="stylesheet" href="ssc.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="sj.js"></script>
+</head>
+<body>
+    <header class="header">
+        <div class="header-content">
+            <div class="logo" onclick="location.reload()">
+                <i class="fas fa-graduation-cap"></i>
+                GradePro
+                <span class="logo-accent">Dashboard</span>
+            </div>
+            <nav class="nav-links">
+                <a href="#" onclick="location.reload()"><i class="fas fa-home"></i> Home</a>
+                <a href="#" onclick="alert('GradePro v2.0 - Professional Student Assessment System')"><i class="fas fa-info-circle"></i> About</a>
+                <a href="#" onclick="alert('Contact: admin@gradepro.com | Support: support@gradepro.com')"><i class="fas fa-envelope"></i> Contact</a>
+            </nav>
+        </div>
+        <div class="header-actions">
+            <button class="btn btn-secondary" onclick="toggleTheme()" id="theme-toggle">
+                <i class="fas fa-moon"></i> Dark Mode
+            </button>
+            <button class="btn btn-primary" onclick="handleLogin()">
+                <i class="fas fa-sign-in-alt"></i> Login
+            </button>
+        </div>
+    </header>
+
+    <div class="navbar">
+        <button class="btn btn-nav" onclick="toggleMenu()">
+            <i class="fas fa-bars"></i>
+        </button>
+        <ul id="menu" class="hidden">
+            <li onclick="location.reload()">
+                <i class="fas fa-sync-alt"></i> Reset Dashboard
+            </li>
+            <div class="menu-category">📚 JavaScript Fundamentals</div>
+            <li onclick="runLogic(1)"><i class="fas fa-bell"></i> 1. Alert & Console</li>
+            <li onclick="runLogic(2)"><i class="fas fa-tag"></i> 2. Variables/Types</li>
+            <li onclick="runLogic(3)"><i class="fas fa-calculator"></i> 3. Math Calculator</li>
+            <li onclick="runLogic(4)"><i class="fas fa-keyboard"></i> 4. Prompt Input</li>
+            <li onclick="runLogic(5)"><i class="fas fa-toggle-on"></i> 5. Conditionals</li>
+            <li onclick="runLogic(6)"><i class="fas fa-redo"></i> 6. Loop Basics</li>
+            <li onclick="runLogic(7)"><i class="fas fa-mouse-pointer"></i> 7. Event Button</li>
+            
+            <div class="menu-category">🎨 DOM Manipulation</div>
+            <li onclick="runDom(1)"><i class="fas fa-palette"></i> 1. Change BG Color</li>
+            <li onclick="runDom(2)"><i class="fas fa-adjust"></i> 2. Dark Mode Toggle</li>
+            <li onclick="runDom(3)"><i class="fas fa-plus"></i> 3. Add List Items</li>
+            <li onclick="runDom(4)"><i class="fas fa-trash"></i> 4. Remove Paragraph</li>
+            <li onclick="runDom(5)"><i class="fas fa-text-width"></i> 5. Char Counter</li>
+            <li onclick="runDom(6)"><i class="fas fa-plus-circle"></i> 6. Addition Tool</li>
+            <li onclick="runDom(7)"><i class="fas fa-image"></i> 7. Change Image</li>
+            <li onclick="runDom(8)"><i class="fas fa-list"></i> 8. To-Do List</li>
+            
+            <div class="menu-category">🎓 EXERCISE 4 - Grade Calculator</div>
+            <li onclick="runGradeCalculator()" style="font-weight: 600; color: var(--success);">
+                <i class="fas fa-award"></i> Student Grade Calculator PRO
+            </li>
+        </ul>
+    </div>
+
+    <div class="main-container">
+        <main>
+            <h1 id="view-title">Academic Excellence Dashboard</h1>
+            <div id="work-area">
+                <div class="welcome-hero">
+                    <div class="hero-icon">🎓</div>
+                    <h2>Welcome to GradePro Professional</h2>
+                    <p>Select a module from the sidebar to begin your learning journey.</p>
+                </div>
+            </div>
+            <div id="output-window">> GradePro Kernel: Online | Ready for academic calculations</div>
+        </main>
+    </div>
+
+    <script>
+        const output = document.getElementById('output-window');
+        const workArea = document.getElementById('work-area');
+        const menu = document.getElementById('menu');
+
+        function toggleMenu() { menu.classList.toggle('hidden'); }
+
+        function logToScreen(msg) {
+            const time = new Date().toLocaleTimeString();
+            output.innerHTML += `<div><span style="color: #94a3b8">[${time}]</span> ${msg}</div>`;
+            output.scrollTop = output.scrollHeight;
+        }
+
+        function handleLogin() {
+            const user = prompt("Enter Username:");
+            if(user) {
+                logToScreen(`System: User "${user}" authenticated.`);
+                alert(`Welcome back, ${user}!`);
+            }
+        }
+
+        function toggleTheme() {
+            const body = document.body;
+            const isDark = body.getAttribute('data-theme') === 'dark';
+            body.setAttribute('data-theme', isDark ? 'light' : 'dark');
+            document.getElementById('theme-toggle').innerText = isDark ? '🌙 Dark Mode' : '☀️ Light Mode';
+        }
+
+        // --- MODULE A LOGIC ---
+        function runLogic(num) {
+            menu.classList.add('hidden');
+            document.getElementById('view-title').innerText = `Logic Activity ${num}`;
+            workArea.innerHTML = "Processing logic... check alerts.";
+            logToScreen(`--- Activity ${num} ---`);
+
+            if(num === 1) {
+                alert("Welcome to JavaScript!");
+                logToScreen("Alert triggered.");
+            } else if(num === 2) {
+                let name = "Developer", age = 21;
+                logToScreen(`Name: ${name} | Age: ${age} | Type: ${typeof name}`);
+            } else if(num === 3) {
+                let a = 10, b = 5;
+                logToScreen(`Sum: ${a+b} | Product: ${a*b}`);
+            } else if(num === 4) {
+                let n = prompt("Name?");
+                let numInput = prompt("Favorite Number?");
+                if(n) alert(`Hello ${n}, your number is ${numInput}`);
+            } else if(num === 5) {
+                let age = prompt("Age?");
+                logToScreen(parseInt(age) >= 18 ? "Status: Eligible" : "Status: Minor");
+            } else if(num === 6) {
+                logToScreen("Running loop 1-5 in Console (F12)");
+                for(let i=1; i<=5; i++) console.log("Looping: " + i);
+            } else if(num === 7) {
+                workArea.innerHTML = `<button id="act7" class="btn">Click Listener</button>`;
+                document.getElementById('act7').addEventListener('click', () => alert('Event Triggered!'));
+            }
+        }
+
+        // --- MODULE B DOM ---
+        function runDom(num) {
+            menu.classList.add('hidden');
+            document.getElementById('view-title').innerText = `DOM Activity ${num}`;
+            workArea.innerHTML = "";
+            logToScreen(`--- DOM Activity ${num} ---`);
+
+            switch(num) {
+                case 1:
+                    workArea.innerHTML = `<button id="b1" class="btn">Change BG Color</button>`;
+                    document.getElementById('b1').addEventListener('click', () => document.body.style.backgroundColor = 'salmon');
+                    break;
+                case 2:
+                    workArea.innerHTML = `<button id="b2" class="btn">Toggle Dark Mode</button>`;
+                    document.getElementById('b2').addEventListener('click', toggleTheme);
+                    break;
+                case 3:
+                    workArea.innerHTML = `<button id="b3" class="btn">Add New Item</button><ul id="list3"></ul>`;
+                    document.getElementById('b3').onclick = () => {
+                        let li = document.createElement('li');
+                        li.textContent = "New List Item " + (document.getElementById('list3').children.length + 1);
+                        document.getElementById('list3').appendChild(li);
+                    };
+                    break;
+                case 4:
+                    workArea.innerHTML = `<p id="p4">Click the button to delete me!</p><button onclick="document.getElementById('p4').remove()" class="btn">Remove Paragraph</button>`;
+                    break;
+                case 5:
+                    workArea.innerHTML = `<input id="i5" placeholder="Type here..."><p id="c5">Length: 0</p>`;
+                    document.getElementById('i5').oninput = function() { document.getElementById('c5').innerText = "Length: " + this.value.length; };
+                    break;
+                case 6:
+                    workArea.innerHTML = `<input id="n1" type="number"> + <input id="n2" type="number"> <button id="calc" class="btn">Add</button><h2 id="res"></h2>`;
+                    document.getElementById('calc').onclick = () => {
+                        document.getElementById('res').innerText = Number(document.getElementById('n1').value) + Number(document.getElementById('n2').value);
+                    };
+                    break;
+                case 7:
+                    workArea.innerHTML = `<img id="img7" src="https://picsum.photos/120" style="display:block; margin:10px auto;"><button id="b7" class="btn">Swap Image</button>`;
+                    document.getElementById('b7').onclick = () => document.getElementById('img7').src = "https://picsum.photos/121";
+                    break;
+                case 8:
+                    workArea.innerHTML = `<input id="tin" placeholder="Task..."><button onclick="addT()" class="btn">Add</button><div id="tl"></div>`;
+                    break;
+            }
+        }
+
+        function addT() {
+            const val = document.getElementById('tin').value;
+            if(!val) return;
+            const div = document.createElement('div');
+            div.className = "todo-item";
+            div.innerHTML = `<span>${val}</span> <button class="btn" style="background:red; padding:2px 8px;" onclick="this.parentElement.remove()">X</button>`;
+            document.getElementById('tl').appendChild(div);
+            document.getElementById('tin').value = '';
+        }
+
+        // --- EXERCISE 4: Student Grade Calculator ---
+        function runGradeCalculator() {
+            menu.classList.add('hidden');
+            document.getElementById('view-title').innerText = 'Student Grade Calculator PRO';
+            workArea.innerHTML = `
+                <div class="grade-calculator">
+                    <div class="calculator-header">
+                        <i class="fas fa-calculator"></i>
+                        <h3>Professional Grade Calculator</h3>
+                        <p>Grade = Quiz(20%) + Exam(30%) + MCO(50%)</p>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label><i class="fas fa-clipboard-list"></i> Quiz Average (0-100)</label>
+                        <input type="number" id="quizScore" min="0" max="100" placeholder="85">
+                    </div>
+                    
+                    <div class="input-group">
+                        <label><i class="fas fa-file-alt"></i> Exam Score (0-100)</label>
+                        <input type="number" id="examScore" min="0" max="100" placeholder="80">
+                    </div>
+                    
+                    <div class="input-group">
+                        <label><i class="fas fa-tasks"></i> MCO Score (0-100)</label>
+                        <input type="number" id="mcoScore" min="0" max="100" placeholder="88">
+                    </div>
+                    
+                    <div class="button-group">
+                        <button id="calcBtn" class="btn btn-primary btn-lg">
+                            <i class="fas fa-calculate"></i> Calculate Grade
+                        </button>
+                        <button id="resetBtn" class="btn btn-secondary btn-lg">
+                            <i class="fas fa-redo"></i> Reset
+                        </button>
+                    </div>
+                    
+                    <div id="resultContainer" class="result-container hidden">
+                        <div class="result-card">
+                            <h4><i class="fas fa-chart-line"></i> Final Results</h4>
+                            <div class="result-display">
+                                <div class="result-item">
+                                    <span>Final Grade:</span>
+                                    <strong id="finalGrade">--</strong>
+                                </div>
+                                <div class="result-item">
+                                    <span>Grade:</span>
+                                    <strong id="gradeLetter">--</strong>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            logToScreen('🚀 EXERCISE 4: Student Grade Calculator loaded');
+            
+            // Event Listeners with Arrow Functions (as required)
+            document.getElementById('calcBtn').addEventListener('click', () => {
+                const quiz = parseFloat(document.getElementById('quizScore').value) || 0;
+                const exam = parseFloat(document.getElementById('examScore').value) || 0;
+                const mco = parseFloat(document.getElementById('mcoScore').value) || 0;
+                
+                const finalGrade = (quiz * 0.2) + (exam * 0.3) + (mco * 0.5);
+                let gradeLetter = '';
+                
+                if (finalGrade >= 90) gradeLetter = 'A';
+                else if (finalGrade >= 80) gradeLetter = 'B';
+                else if (finalGrade >= 70) gradeLetter = 'C';
+                else if (finalGrade >= 60) gradeLetter = 'D';
+                else gradeLetter = 'F';
+                
+                document.getElementById('finalGrade').textContent = finalGrade.toFixed(2);
+                document.getElementById('gradeLetter').textContent = gradeLetter;
+                document.getElementById('resultContainer').classList.remove('hidden');
+                
+                logToScreen(`📊 Calculated: Quiz=${quiz}, Exam=${exam}, MCO=${mco} → Final: ${finalGrade.toFixed(2)} (${gradeLetter})`);
+            });
+            
+            document.getElementById('resetBtn').addEventListener('click', () => {
+                document.getElementById('quizScore').value = '';
+                document.getElementById('examScore').value = '';
+                document.getElementById('mcoScore').value = '';
+                document.getElementById('resultContainer').classList.add('hidden');
+                logToScreen('🔄 Grade Calculator Reset');
+            });
+        }
+
+        // --- Keep all your existing functions ---
+        function runLogic(num) {
+            menu.classList.add('hidden');
+            document.getElementById('view-title').innerText = `Logic Activity ${num}`;
+            workArea.innerHTML = "Processing logic... check alerts.";
+            logToScreen(`--- Activity ${num} ---`);
+            // ... rest of your existing logic functions
+            if(num === 1) {
+                alert("Welcome to JavaScript!");
+                logToScreen("Alert triggered.");
+            }
+            // Add other cases as needed
+        }
+
+        function runDom(num) {
+            menu.classList.add('hidden');
+            document.getElementById('view-title').innerText = `DOM Activity ${num}`;
+            workArea.innerHTML = "";
+            logToScreen(`--- DOM Activity ${num} ---`);
+            // ... rest of your existing DOM functions
+        }
+    </script>
+</body>
+</html>
